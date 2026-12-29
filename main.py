@@ -15,10 +15,10 @@ from discord.ext import commands
 # CONFIG — TUTTO dalle variabili d'ambiente di Render (mai nel codice)
 # ======================================================================
 TOKEN = os.environ.get("MTU4NzUxMjQ0ODE5MjM0ODIwMg.GpmItT.Y88LP8mlbQgb0lFSALLPoDX3FBH0QZamzIXwXo", "")
-GUILD_ID = int(os.environ.get("1587468931457622184", "0"))
+GUILD_ID = int(os.environ.get("1587468931457622184", "0"))  # 0 = non filtrato per server
 
 if not TOKEN:
-    print("❌ Manca DISCORD_TOKEN → Render → Environment")
+    print("MTU4NzUxMjQ0ODE5MjM0ODIwMg.GpmItT.Y88LP8mlbQgb0lFSALLPoDX3FBH0QZamzIXwXo")
 
 
 # ======================================================================
