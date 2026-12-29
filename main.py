@@ -1,12 +1,17 @@
 import os
 import asyncio
+import http.server  # health check perRender (Web Service non muore in loop)
 
 import discord
 from discord.ext import commands
 
 # ---------- CONFIG (tutto da Render Environment, mai nel codice) ----------
-TOKEN = os.environ["MTU4NzUxMjQ0ODE5MjM0ODIwMg.GpmItT.Y88LP8mlbQgb0lFSALLPoDX3FBH0QZamzIXwXo"]
-GUILD_ID = int(os.environ["1587468931457622184"])
+TOKEN = os.environ.get("MTU4NzUxMjQ0ODE5MjM0ODIwMg.GpmItT.Y88LP8mlbQgb0lFSALLPoDX3FBH0QZamzIXwXo") or os.environ.get("token") or ""
+GUILD_ID = int(os.environ.get("1587468931457622184", "0"))  # se la chiave manca: 0
+# ↑ così il bot non muore subito, ma ti avvisa esattamente cosa non c'è
+
+if not TOKEN:
+    print("❌ Manca la variabile DISCORD_TOKEN su Render → Environment")
 
 # ---------- BOT ----------
 bot = commands.Bot(command_prefix="!", intents=discord.Intents.all())
@@ -29,7 +34,7 @@ async def on_raw_reaction_add(payload):
     channel_id = payload.channel_id
 
     # Solo nel server giusto e solo nei canali chiamati "roles".
-    if payload.guild_id != GUILD_ID:
+    if not GUILD_ID or payload.guild_id != GUILD_ID:
         return
     channel = bot.get_channel(channel_id)
     if not channel or channel.name != "roles":
@@ -60,4 +65,13 @@ async def ping(ctx):
 
 
 if __name__ == "__main__":
-    asyncio.run(bot.start(TOKEN))
+    #health check minimale: tiene Render felice, niente HTTP serve al bot
+    httpd = http.server.HTTPServer(("0.0.0.0", int(os.environ.get("PORT", 10000))),
+                                   lambda *a: None)
+    import threading
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    if not TOKEN:
+        print("⚠️ Il bot non parte senza token — sistemala su Render e riprova")
+    else:
+        asyncio.run(bot.start(TOKEN))
