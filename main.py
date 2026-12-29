@@ -35,8 +35,8 @@ async def ping(ctx):
     await ctx.reply(f"Pong! 🎟️ Latenza: {round(bot.latency * 1000)}ms")
 
 # ---------- AVVIO (variabili passate da Render, mai scritte nel codice) ----------
-TOKEN = os.environ["DISCORD_TOKEN"]
-GUILD_ID = int(os.environ["GUILD_ID"])
+TOKEN = os.environ["MTU4NzUxMjQ0ODE5MjM0ODIwMg.GpmItT.Y88LP8mlbQgb0lFSALLPoDX3FBH0QZamzIXwXo"]
+GUILD_ID = int(os.environ["1587468931457622184"])
 
 if __name__ == "__main__":
     bot.run(TOKEN)
